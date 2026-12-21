@@ -2,12 +2,12 @@
 // with a marker for each project on the page. Redrawn to fit on resize.
 
 const EVENTS = [
-  { t: 0.06, label: "PINNs @ IIT-R" },
-  { t: 0.25, label: "system design" },
-  { t: 0.45, label: "RAG engine" },
-  { t: 0.65, label: "coder-agent" },
-  { t: 0.80, label: "kokoro-chat" },
-  { t: 0.93, label: "two-brains" },
+  { t: 0.06, label: "PINNs @ IIT-R", href: "#research" },
+  { t: 0.25, label: "system design", href: "#system-design" },
+  { t: 0.45, label: "RAG engine", href: "#rag" },
+  { t: 0.65, label: "coder-agent", href: "#coder-agent" },
+  { t: 0.80, label: "kokoro-chat", href: "#kokoro" },
+  { t: 0.93, label: "two-brains", href: "#two-brains" },
 ];
 
 // Small seeded random generator so the curve looks the same on every visit.
@@ -82,11 +82,12 @@ function draw(animate) {
   const events = el("g", { class: "events" }, svg);
   EVENTS.forEach((e, i) => {
     const p = pts[Math.round(e.t * (n - 1))];
-    el("line", { class: "marker", x1: p[0], y1: p[1] + 5, x2: p[0], y2: bottom }, events);
-    el("circle", { class: "dot", cx: p[0], cy: p[1], r: 4 }, events);
+    const link = el("a", { href: e.href }, events);
+    el("line", { class: "marker", x1: p[0], y1: p[1] + 5, x2: p[0], y2: bottom }, link);
+    el("circle", { class: "dot", cx: p[0], cy: p[1], r: 4.5 }, link);
     const row = narrow ? i % 2 : 0;
     const x = Math.min(Math.max(p[0], pad.l + 30), w - pad.r - 38);
-    el("text", { class: "event", x, y: bottom + 20 + row * 18, "text-anchor": "middle" }, events).textContent = e.label;
+    el("text", { class: "event", x, y: bottom + 20 + row * 18, "text-anchor": "middle" }, link).textContent = e.label;
   });
 
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
