@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sachin Mehan — AI Engineering</title>
-<meta name="description" content="Sachin Mehan — B.Tech student and AI engineer building autonomous agents, speculative voice AI orchestrators, from-scratch RAG engines, and physics-informed neural networks.">
+<title>Sachin Mehan: voice assistants and AI agents</title>
+<meta name="description" content="Sachin Mehan builds voice assistants and AI agents in Python. Looking for an AI internship, January to June 2027.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -14,9 +14,9 @@
 <header class="top">
   <a class="site-name" href="#main">Sachin Mehan</a>
   <nav aria-label="Sections">
-    <a href="#work">Work</a>
-    <a href="#research">Research</a>
-    <a href="#background">Background</a>
+    <a href="#projects">Projects</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
     <a href="resume.pdf">Resume</a>
   </nav>
 </header>
@@ -24,109 +24,84 @@
 <main id="main">
 
   <section class="intro">
-    <h1>I'm Sachin, an engineer who learns AI systems by building them from scratch.</h1>
-    <p>I build dual-model voice AI orchestrators, framework-free autonomous agents, retrieval engines, and physics-informed neural networks—mostly in plain Python, backed by CI-verified tests and real latency benchmarks.</p>
-    <p>I've finished my 7th semester of B.Tech Mechanical Engineering at GNDU Amritsar (ex-Research Intern at IIT Roorkee) and am available full-time for a <strong>6-month AI / GenAI engineering internship (Jan–Jun 2027)</strong>.</p>
-
+    <h1>I build voice assistants and AI agents in Python.</h1>
+    <p>I'm Sachin, a final-year engineering student in India. I'm looking for an AI internship from January to June 2027.</p>
     <div class="quick-bar" aria-label="Quick links">
-      <span class="badge">Available Jan–Jun 2027 (6 mos FT)</span>
-      <a href="resume.pdf">Resume PDF</a>
+      <a href="resume.pdf">Resume</a>
       <a href="https://github.com/sachinmehan3">GitHub</a>
       <a href="https://www.linkedin.com/in/sachinmehan">LinkedIn</a>
       <a href="mailto:kartaar655@gmail.com">kartaar655@gmail.com</a>
     </div>
-
-    <figure class="curve">
-      <svg id="curve" role="img" aria-labelledby="curve-cap"></svg>
-      <figcaption id="curve-cap">My engineering progression so far—click any marker to jump directly to that system or research project below.</figcaption>
-    </figure>
   </section>
 
-  <section class="block" id="work" aria-labelledby="work-h">
-    <h2 id="work-h">Projects</h2>
+  <section class="block" id="projects" aria-labelledby="projects-h">
+    <h2 id="projects-h">Projects</h2>
     <div class="entries">
 
-      <article class="entry" id="two-brains">
-        <h3>Two-Brains: fast/slow speculative voice AI orchestrator</h3>
-        <p class="proof">Result: ~87% faster time-to-first-speech (4,280 ms &rarr; 543 ms) &middot; 12 CI-verified tests &middot; Runs key-free via MockBrains</p>
-        <p>Reasoning models are smart but feel sluggish in voice conversations. Two-Brains pairs a low-TTFT fast model with a deep reasoning model behind one voice across 4 routing modes (<code>fast_decides</code>, <code>speculative</code>, <code>fast_only</code>, <code>slow_only</code>). Includes zero-waste streaming <code>[DEEP]</code> prefix detection, <code>&lt;think&gt;</code> tag splitting, barge-in interruption handling that truncates context to heard speech, timeout fillers, JSONL millisecond telemetry, and a FastAPI WebSocket console.</p>
+      <article class="entry" id="margaret">
+        <h3>Margaret: a voice role-play for aged care students</h3>
         <figure class="shot">
-          <img src="two-brains-ui.png" alt="Two-Brains live WebSocket console showing fast brain, deep reasoning, and Turn Latency Telemetry table" loading="lazy">
+          <a href="https://margaret-0gdw.onrender.com"><img src="margaret.jpg" width="1152" height="648" alt="Margaret, an illustrated older woman, sits in her armchair with her bedroom door open. She says: There is something, yes. But it's hard to put into words."></a>
         </figure>
-        <p class="meta">Python, FastAPI, WebSockets, AsyncIO, OpenAI SDK, Pytest, GitHub Actions</p>
-        <p class="links"><a href="https://github.com/sachinmehan3/two-brains">Code &amp; Benchmarks</a></p>
+        <p>Students talk out loud to Margaret, a fictional 82-year-old who doesn't want a shower. Her door opens as she starts to trust them, and nearly shuts if they push. Afterwards, they get feedback on how they treated her.</p>
+        <p>If a student gets upset, the role-play stops and sends them to their trainer. In tests on lines written by AI, it caught 22 of the 24 that showed clear distress.</p>
+        <p class="meta">Python, FastAPI, WebSockets, LLMs, speech to text, text to speech</p>
+        <p class="links"><a href="https://margaret-0gdw.onrender.com">Talk to Margaret</a> <a href="https://github.com/sachinmehan3/margaret">Code</a></p>
+      </article>
+
+      <article class="entry" id="two-brains">
+        <h3>Two-Brains: a voice assistant that answers sooner</h3>
+        <p>The smartest AI models can take seconds to reply, which feels slow in a conversation. Here, a fast model starts talking while a slower, smarter one works out the hard answers.</p>
+        <p>In a benchmark with simulated models, the wait before it speaks fell from 4.3 to 0.5 seconds. If you interrupt, it stops and remembers only what you heard.</p>
+        <p class="meta">Python, FastAPI, WebSockets, asyncio</p>
+        <p class="links"><a href="https://github.com/sachinmehan3/two-brains">Code</a></p>
       </article>
 
       <article class="entry" id="coder-agent">
-        <h3>Autonomous CLI coding agent, built without a framework</h3>
-        <p class="proof">Result: 72 CI-verified unit &amp; path-traversal security tests &middot; 11 sandboxed Pydantic tools &middot; 100+ LLMs via LiteLLM</p>
-        <p>A Claude Code–style terminal coding agent built directly on LiteLLM supporting OpenAI, Anthropic, Gemini, Mistral, and Ollama. Runs a Think–Act–Verify–Fix ReAct loop with exact/fuzzy <code>difflib</code> file edits, <code>py_compile</code> checks, <code>uv</code> installs, Tavily search, interactive approval prompts, isolated sub-agent delegation, dynamic context compaction at 75% of model token limits, and live token/cost tracking.</p>
-        <p class="meta">Python, LiteLLM, Pydantic, Tavily, Rich, Pytest, GitHub Actions</p>
-        <p class="links">
-          <a href="https://github.com/sachinmehan3/coder-agent">Code &amp; Architecture</a>
-          <a href="https://github.com/user-attachments/assets/8bae0486-4366-491f-98e6-e08766f5c7a2">Demo Video</a>
-        </p>
+        <h3>Coding agent for the terminal</h3>
+        <p>It plans, writes, tests and fixes code by itself, and asks before changing files. I built it without an agent framework. It works with OpenAI, Anthropic, Gemini, Mistral and local models.</p>
+        <p class="meta">Python, LiteLLM, Pydantic, Pytest</p>
+        <p class="links"><a href="https://github.com/sachinmehan3/coder-agent">Code</a></p>
       </article>
 
       <article class="entry" id="rag">
-        <h3>RAG search engine, from BM25 to agentic retrieval</h3>
-        <p class="proof">Result: 7-stage plain-Python pipeline over 5,000 docs &middot; Measured at every stage with Precision / Recall / F1</p>
-        <p>Built from scratch with no LangChain and no external vector database so every component is transparent: BM25 lexical search, dense semantic embeddings, Reciprocal Rank Fusion (RRF) hybrid search, LLM query rewriting and reranking, multimodal image search, and agentic RAG.</p>
-        <p class="meta">Python, BM25, Dense Embeddings, RRF, Multimodal &amp; Agentic RAG, Evals</p>
+        <h3>Movie search engine with RAG</h3>
+        <p>It searches 5,000 movies by keyword and by meaning, then uses an LLM to answer questions about them. I built it while following a Boot.dev course, and measured the search quality with precision, recall and F1.</p>
+        <p class="meta">Python, BM25, embeddings, hybrid search</p>
         <p class="links"><a href="https://github.com/sachinmehan3/rag-search-engine">Code</a></p>
       </article>
 
-      <article class="entry" id="kokoro">
-        <h3>Kokoro Chat: 100% local streaming voice AI</h3>
-        <p class="proof">Result: 54 voices across 9 languages (including Hindi) &middot; Sentence-level streaming TTS &middot; Fully offline</p>
-        <p>A privacy-first local voice assistant pairing Ollama LLMs with Kokoro-82M sentence-level streaming TTS. Features adjustable voice blending, CPU/GPU hot-reload, real-time markdown/emoji speech cleanup, and full Ollama sampling controls running entirely on-device.</p>
-        <p class="meta">Python, FastAPI, Ollama, Kokoro-82M TTS, JavaScript</p>
-        <p class="links"><a href="https://github.com/sachinmehan3/kokoro-chat">Code</a></p>
-      </article>
-
     </div>
   </section>
 
-  <section class="block" id="research" aria-labelledby="research-h">
-    <h2 id="research-h">Research &amp; Notes</h2>
+  <section class="block" id="experience" aria-labelledby="experience-h">
+    <h2 id="experience-h">Experience</h2>
     <div class="entries">
       <article class="entry">
-        <h3>Physics-Informed Neural Networks for Li-ion battery SOH</h3>
-        <p>During my Summer 2025 research internship at <strong>IIT Roorkee</strong> (Dept. of HRED, advised by Prof. Ravita Lamba), I implemented Physics-Informed Neural Networks (PINNs) alongside LSTM, CNN-LSTM, and Transformer baselines in PyTorch—embedding electrochemical degradation constraints directly into the loss function to improve physical consistency and generalization on limited battery cycling time-series data.</p>
-        <p class="meta">PyTorch, PINNs, Time-Series Deep Learning, Scientific Computing</p>
-      </article>
-
-      <article class="entry" id="system-design">
-        <h3>Open-source learning &amp; developer tools</h3>
-        <p>I also maintain runnable Python reference code and small utilities: <a href="https://github.com/sachinmehan3/learn-system-design">learn-system-design</a> (53 commented Python lessons + 10 case studies), <a href="https://github.com/sachinmehan3/awesome-ai-engineering">awesome-ai-engineering</a> (docs-first AI engineering tooling map), and <a href="https://github.com/sachinmehan3/folio-markdown">folio-markdown</a> (browser Markdown-to-PDF tool with Mermaid and TeX math).</p>
+        <h3>Research intern, IIT Roorkee</h3>
+        <p>I replicated a <a href="https://doi.org/10.1016/j.energy.2024.130828">research paper</a> that estimates a battery's health with a physics-informed neural network (PINN). It learns from data, and is also penalised when it breaks a known rule about how batteries age.</p>
+        <p>I compared it with LSTM, CNN and standard neural networks on NASA battery data.</p>
+        <p class="meta">June to July 2025. Python, PyTorch</p>
       </article>
     </div>
   </section>
 
-  <section class="block" id="background" aria-labelledby="background-h">
-    <h2 id="background-h">Background</h2>
+  <section class="block" id="education" aria-labelledby="education-h">
+    <h2 id="education-h">Education</h2>
     <div class="entries">
-      <ul class="history">
-        <li><span class="year">Jun–Jul 2025</span><span><strong>Undergraduate Research Intern</strong>, Indian Institute of Technology (IIT) Roorkee — Dept. of Hydro &amp; Renewable Energy (HRED). Built PyTorch PINNs and deep learning baselines for EV lithium-ion battery degradation prognosis.</span></li>
-        <li><span class="year">2023 to 2027</span><span><strong>B.Tech in Mechanical Engineering</strong>, Guru Nanak Dev University (GNDU), Amritsar. CGPA 7.83 / 10 (Expected May 2027).</span></li>
-      </ul>
-      <p>Tools I work with daily: Python, PyTorch, FastAPI, WebSockets, AsyncIO, LiteLLM, Pydantic, OpenAI/Anthropic/Gemini/Bedrock APIs, Ollama, RAG/BM25/Embeddings, Pytest, GitHub Actions, Git, Docker, SQL, C++, and TypeScript.</p>
-    </div>
-  </section>
-
-  <section class="block" id="elsewhere" aria-labelledby="elsewhere-h">
-    <h2 id="elsewhere-h">Elsewhere</h2>
-    <div class="entries">
-      <p>Email is the fastest way to reach me: <a href="mailto:kartaar655@gmail.com">kartaar655@gmail.com</a>. You can also find me on <a href="https://github.com/sachinmehan3">GitHub</a>, <a href="https://www.linkedin.com/in/sachinmehan">LinkedIn</a>, or grab my <a href="resume.pdf">1-page Resume PDF</a>.</p>
+      <article class="entry">
+        <h3>B.Tech in Mechanical Engineering</h3>
+        <p>Guru Nanak Dev University, Amritsar. CGPA 7.83 out of 10.</p>
+        <p class="meta">Expected May 2027</p>
+      </article>
     </div>
   </section>
 
 </main>
 
 <footer class="foot">
-  <p>Updated December 2026. No trackers, no cookies, just HTML.</p>
+  <p>The best way to reach me is by email: <a href="mailto:kartaar655@gmail.com">kartaar655@gmail.com</a></p>
 </footer>
 
-<script src="script.js"></script>
 </body>
 </html>
